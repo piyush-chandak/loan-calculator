@@ -1,0 +1,32 @@
+# Loan Calculator — EMI & Prepayment Planner
+
+> Free, privacy first, client side loan EMI calculator and recurring prepayment simulator crafted by Piyush.
+
+## Overview
+Loan Calculator helps borrowers calculate monthly Equated Monthly Instalments (EMIs) on a monthly reducing balance basis and visualize how recurring prepayments, annual bonuses, and step up EMIs reduce total interest outflow and loan tenure.
+
+## Core Capabilities
+- **Loan Presets**: One click presets for Home Loan (8.5% p.a., 20 years), Car Loan (9.2% p.a., 5 years), and Personal Loan (12.5% p.a., 3 years).
+- **Multi-Currency Support**: Native locale formatting for INR (₹), USD ($), EUR (€), and GBP (£).
+- **Recurring Prepayment Planner**:
+  - Monthly extra principal payment.
+  - Annual lump sum bonus payment every 12th instalment.
+  - Annual Step Up EMI (% increase in scheduled EMI every 12 months).
+  - Prepayment strategy comparison: **Keep EMI same (reduce loan tenure)** vs. **Keep tenure same (reduce future EMIs)**.
+- **Interactive Amortization Schedule**:
+  - Switch between granular **Monthly** schedule (with per month manual prepayment overrides) and expandable **Yearly** summary accordions.
+  - Search/filter by instalment number, month, or year.
+  - Export complete schedule to CSV or print a formatted A4 PDF report.
+- **Shareable URL Parameters**:
+  - Scenarios can be bookmarked or shared via URL query parameters: `?p=<principal>&r=<annual_rate>&y=<years>&s=<start_date>&c=<currency>&ep=<enable_planner>&me=<monthly_extra>&ab=<annual_bonus>&su=<step_up_pct>&st=<strategy>`.
+
+## Mathematical Formula Used
+- **Monthly Interest Rate (`r`)**: `Annual Rate / (12 * 100)`
+- **Number of Instalments (`n`)**: `Years * 12`
+- **Base Monthly EMI**: `P * r * (1 + r)^n / ((1 + r)^n - 1)`
+- **Monthly Amortization Step**:
+  1. `Interest = Opening Balance * r`
+  2. `Principal Component = Scheduled EMI - Interest`
+  3. `Balance After EMI = Opening Balance - Principal Component`
+  4. `Prepayment Applied = min(Planned or Custom Extra Payment, Balance After EMI)`
+  5. `Closing Balance = Balance After EMI - Prepayment Applied`

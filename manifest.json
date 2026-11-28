@@ -1,0 +1,26 @@
+{
+  "name": "Loan Calculator — EMI & Repayment Planner",
+  "short_name": "Loan Calculator",
+  "description": "Understand every EMI, every rupee of interest, and the impact of recurring prepayments and step-up EMIs.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#12315b",
+  "icons": [
+    {
+      "src": "favicon.png",
+      "sizes": "64x64",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

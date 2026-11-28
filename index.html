@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loan Calculator — EMI, Prepayment &amp; Amortization Planner</title>
+  <meta name="description"
+    content="Calculate your monthly loan EMI, total interest, and see how recurring prepayments, annual bonuses, and step up EMIs save lakhs in interest and reduce loan tenure. Supports INR, USD, EUR, and GBP.">
+  <meta name="keywords"
+    content="loan EMI calculator, home loan prepayment calculator, car loan EMI calculator, personal loan amortization schedule, step-up EMI calculator, reduce loan tenure, interest savings calculator, monthly reducing balance calculator">
+  <meta name="author" content="Piyush Chandak">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <meta name="theme-color" content="#12315b">
+  <meta name="application-name" content="Loan Calculator">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Loan Calculator">
+  <meta property="og:title" content="Loan Calculator — Smart EMI &amp; Prepayment Planner">
+  <meta property="og:description"
+    content="Visualize every EMI, compare baseline vs prepayment schedules, plan step-up EMIs, and export full amortization tables to CSV or PDF.">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="en_GB">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Loan Calculator — Free EMI &amp; Prepayment Planner">
+  <meta name="twitter:description"
+    content="Interactive loan EMI &amp; prepayment visualizer. Calculate interest saved and months reduced with recurring extra payments.">
+
+  <!-- App Logo & Favicons -->
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="apple-touch-icon" href="logo.png">
+  <meta property="og:image" content="logo.png">
+  <meta name="twitter:image" content="logo.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- JSON-LD Structured Data for SEO, AEO (Answer Engines), and GEO (Generative AI Engines) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Loan Calculator — EMI & Repayment Planner",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "browserRequirements": "Requires JavaScript. Works in all modern web browsers.",
+        "description": "Free interactive loan EMI and prepayment calculator that computes monthly EMIs, amortization schedules, recurring monthly extra payments, annual bonus prepayments, and step-up EMI schedules across INR, USD, EUR, and GBP.",
+        "author": {
+          "@type": "Person",
+          "name": "Piyush Chandak"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "featureList": [
+          "Monthly reducing-balance EMI calculation",
+          "Home, Car, and Personal loan quick presets",
+          "Recurring monthly extra payment and annual bonus planner",
+          "Annual Step-Up EMI percentage simulator",
+          "Tenure reduction vs EMI reduction prepayment strategy comparison",
+          "Monthly and expandable Yearly amortization schedule views",
+          "Interactive Principal vs Interest and Balance comparison charts",
+          "One-click CSV export, shareable scenario URLs, and A4 PDF print summary"
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Calculate Loan EMI and Prepayment Savings",
+        "description": "Step-by-step guide to calculating your monthly loan payment and optimizing prepayments to become debt-free faster.",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Choose a preset or enter loan details",
+            "text": "Select Home, Car, or Personal loan preset, or enter your Loan Amount (Principal), Annual Interest Rate (% p.a.), Tenure in Years, and First EMI Date."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Enable the Recurring Prepayment Planner (Optional)",
+            "text": "Toggle on the Recurring Prepayment Planner to simulate extra monthly payments, annual lump-sum bonuses every 12th month, or an annual Step-Up EMI percentage."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Compare Tenure Reduction vs EMI Reduction",
+            "text": "Select whether your lender keeps the EMI constant to shorten loan tenure or keeps the tenure constant to lower future EMIs."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 4,
+            "name": "Review charts and export the schedule",
+            "text": "Analyze total interest saved, months reduced, and the baseline vs prepayment balance curves. Switch between Monthly and Yearly views, or export to CSV / PDF."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How is loan EMI calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Equated Monthly Instalment (EMI) is calculated using the standard reducing-balance formula: EMI = P × r × (1 + r)^n / ((1 + r)^n - 1), where P is the principal loan amount, r is the monthly interest rate (annual rate divided by 12 and 100), and n is the total number of monthly instalments (tenure in years × 12)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is it better to reduce loan tenure or reduce EMI when making a prepayment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Keeping your EMI the same and reducing the loan tenure saves significantly more total interest because a larger portion of every subsequent EMI goes toward repaying principal rather than interest. Reducing EMI is helpful only if you need immediate monthly cash flow relief."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How much can a 5% annual Step-Up EMI or 1 extra EMI per year reduce a 20-year home loan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On a typical 20 year home loan at 8.5% interest, increasing your EMI by just 5% every year (Step Up EMI) can close the loan in roughly 12 to 13 years instead of 20, saving over 35% to 40% of total interest cost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When is the best time to make a part prepayment on a loan?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prepayments have the highest impact during the first one-third to first half of the loan tenure, when the outstanding principal balance and monthly interest component are at their peak."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <img src="logo.svg" alt="Loan Calculator Logo" class="app-logo" width="44" height="44">
+        <div>
+          <h1>Loan Calculator</h1>
+          <p>Understand every EMI, every rupee of interest, and the impact of prepayments.</p>
+        </div>
+      </div>
+      <div class="header-actions no-print">
+        <button class="header-btn" id="shareBtn" type="button" title="Copy shareable link">
+          <i class="fa-solid fa-link" id="shareIcon"></i>
+          <span id="shareText">Share Link</span>
+        </button>
+        <button class="header-btn" id="printBtn" type="button" title="Print or Save as PDF">
+          <i class="fa-solid fa-file-pdf"></i>
+          <span>Print / PDF</span>
+        </button>
+        <button class="header-btn icon-btn" id="themeToggle" type="button" aria-label="Toggle dark mode"
+          title="Toggle dark mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="layout">
+      <aside class="panel">
+        <div class="panel-header">
+          <h2>Loan details</h2>
+          <div class="presets no-print" role="group" aria-label="Loan type presets">
+            <button type="button" class="preset-chip active" data-preset="home"><i class="fa-solid fa-house"></i>
+              Home</button>
+            <button type="button" class="preset-chip" data-preset="car"><i class="fa-solid fa-car"></i> Car</button>
+            <button type="button" class="preset-chip" data-preset="personal"><i class="fa-solid fa-user"></i>
+              Personal</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="principal">Loan amount <span class="muted" id="principalHint"></span></label>
+          <div class="input-wrap">
+            <span class="currency-prefix" data-currency-symbol>₹</span>
+            <input id="principal" type="number" min="1000" step="1000" value="5000000">
+          </div>
+          <input id="principalSlider" class="range-slider no-print" type="range" min="50000" max="30000000" step="50000"
+            value="5000000" aria-label="Loan amount slider">
+        </div>
+
+        <div class="field-row-equal">
+          <div class="field">
+            <label for="rate">Interest rate <span>% p.a.</span></label>
+            <input id="rate" type="number" min="0" max="60" step=".05" value="8.5">
+            <input id="rateSlider" class="range-slider no-print" type="range" min="1" max="25" step="0.1" value="8.5"
+              aria-label="Annual interest rate slider">
+          </div>
+
+          <div class="field">
+            <label for="years">Tenure <span>Years</span></label>
+            <input id="years" type="number" min=".5" max="40" step=".5" value="10">
+            <input id="yearsSlider" class="range-slider no-print" type="range" min="1" max="30" step="0.5" value="10"
+              aria-label="Loan tenure slider">
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="start">First EMI date</label>
+            <input id="start" type="date" value="2026-12-01">
+          </div>
+          <div class="field">
+            <label for="currency">Currency</label>
+            <select id="currency">
+              <option value="INR" selected>INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Optional Recurring Prepayment Planner Toggle -->
+        <div class="planner-box">
+          <label class="planner-toggle" for="enablePlanner">
+            <span class="planner-title">
+              <i class="fa-solid fa-bolt"></i>
+              Recurring Prepayment Planner
+            </span>
+            <span class="switch no-print">
+              <input type="checkbox" id="enablePlanner">
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <div class="planner-body" id="plannerBody" hidden>
+            <div class="field-row-equal">
+              <div class="field">
+                <label for="monthlyExtra">Monthly extra</label>
+                <div class="input-wrap">
+                  <span class="currency-prefix" data-currency-symbol>₹</span>
+                  <input id="monthlyExtra" type="number" min="0" step="500" value="0" placeholder="5000">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="annualBonus">Annual bonus <span>12th mo</span></label>
+                <div class="input-wrap">
+                  <span class="currency-prefix" data-currency-symbol>₹</span>
+                  <input id="annualBonus" type="number" min="0" step="5000" value="0" placeholder="100000">
+                </div>
+              </div>
+            </div>
+
+            <div class="field-row-equal">
+              <div class="field">
+                <label for="stepUp">Step-up EMI <span>% / yr</span></label>
+                <input id="stepUp" type="number" min="0" max="50" step="0.5" value="0" placeholder="5">
+              </div>
+
+              <div class="field">
+                <label for="strategy">After prepayment</label>
+                <select id="strategy">
+                  <option value="same">Reduce tenure</option>
+                  <option value="emi">Reduce EMI</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-group no-print">
+          <button class="primary" id="calculate" type="button">
+            <i class="fa-solid fa-calculator"></i> Recalculate loan
+          </button>
+          <button class="reset" id="reset" type="button">
+            <i class="fa-solid fa-rotate-left"></i> Reset example
+          </button>
+        </div>
+
+        <div class="note">
+          Monthly reducing-balance interest: EMI is paid first and extra prepayments reduce principal at the end of that
+          month.
+        </div>
+      </aside>
+
+      <div class="dashboard">
+        <div class="results">
+          <div class="metric">
+            <div class="label">Starting Monthly EMI</div>
+            <div class="value" id="emi">—</div>
+            <div class="sub" id="emiSub">Regular monthly payment</div>
+          </div>
+          <div class="metric">
+            <div class="label">Total interest</div>
+            <div class="value" id="interest">—</div>
+            <div class="sub" id="interestSub">Across repayment period</div>
+          </div>
+          <div class="metric">
+            <div class="label">Total payment</div>
+            <div class="value" id="total">—</div>
+            <div class="sub">Principal + interest</div>
+          </div>
+          <div class="metric">
+            <div class="label">Loan payoff</div>
+            <div class="value" id="payoff">—</div>
+            <div class="sub" id="payoffSub">Expected final payment</div>
+          </div>
+        </div>
+
+        <div class="results results-secondary">
+          <div class="metric">
+            <div class="label">Total prepayments</div>
+            <div class="value" id="prepaidTotal">—</div>
+            <div class="sub">Extra principal paid</div>
+          </div>
+          <div class="metric">
+            <div class="label">Interest saved</div>
+            <div class="value positive" id="saved">—</div>
+            <div class="sub">Compared with baseline</div>
+          </div>
+          <div class="metric">
+            <div class="label">Tenure reduced</div>
+            <div class="value positive" id="monthsSaved">—</div>
+            <div class="sub" id="monthsSavedSub">Months saved vs baseline</div>
+          </div>
+        </div>
+
+        <!-- Live Natural-Language Takeaway Banner (AEO / Quick Insight) -->
+        <div class="insight-banner" id="insightBanner" aria-live="polite">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <span id="insightText">Calculating your personalized loan summary...</span>
+        </div>
+
+        <div class="charts">
+          <div class="chart-card">
+            <h3>Principal vs interest breakdown</h3>
+            <div class="chart-wrap">
+              <canvas id="breakdown"></canvas>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-principal"></i>Principal</span>
+              <span><i class="dot dot-interest"></i>Effective Interest</span>
+              <span><i class="dot dot-saved"></i>Interest Saved</span>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>Baseline vs prepayment balance</h3>
+            <div class="chart-wrap">
+              <canvas id="balance"></canvas>
+            </div>
+            <div class="legend">
+              <span><i class="dot dot-balance"></i>With Prepayments</span>
+              <span><i class="dot dot-baseline"></i>Original Baseline</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2>Repayment schedule</h2>
+          <p>Switch between monthly and yearly summaries, or override any month's prepayment directly in the table.</p>
+        </div>
+        <div class="table-tools no-print">
+          <div class="view-toggle" role="tablist" aria-label="Schedule view toggle">
+            <button type="button" class="toggle-btn active" id="viewMonthly" data-view="monthly">
+              <i class="fa-regular fa-calendar"></i> Monthly
+            </button>
+            <button type="button" class="toggle-btn" id="viewYearly" data-view="yearly">
+              <i class="fa-solid fa-layer-group"></i> Yearly
+            </button>
+          </div>
+          <div class="search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="filter" type="search" placeholder="Search month / year">
+          </div>
+          <button class="secondary" id="clearCustom" type="button" title="Clear manual table edits" hidden>
+            <i class="fa-solid fa-eraser"></i> Clear edits
+          </button>
+          <button class="secondary" id="export" type="button">
+            <i class="fa-solid fa-file-csv"></i> Export CSV
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead id="scheduleHead"></thead>
+          <tbody id="schedule"></tbody>
+        </table>
+      </div>
+      <div class="note">
+        Prepayment is optional and can be enabled via the recurring planner or overridden independently for any month in
+        Monthly view. It is capped at the outstanding principal after that month's regular EMI.
+      </div>
+    </section>
+
+    <!-- SEO, AEO & GEO Knowledge Hub: Formula, Prepayment Strategies & FAQs -->
+    <section class="knowledge-hub no-print" aria-labelledby="guideHeading">
+      <div class="knowledge-header">
+        <div>
+          <span class="knowledge-eyebrow"><i class="fa-solid fa-book-open"></i> Financial Guide &amp; FAQ</span>
+          <h2 id="guideHeading">How Loan EMI, Amortization &amp; Prepayments Work</h2>
+        </div>
+      </div>
+
+      <div class="knowledge-grid">
+        <article class="knowledge-card">
+          <h3><i class="fa-solid fa-square-root-variable"></i> The Reducing-Balance EMI Formula</h3>
+          <p>Banks calculate your Equated Monthly Instalment (EMI) on a monthly reducing-balance basis using the
+            standard amortization formula:</p>
+          <div class="formula-box">
+            <code>EMI = [P × r × (1 + r)<sup>n</sup>] ÷ [(1 + r)<sup>n</sup> − 1]</code>
+          </div>
+          <ul class="key-list">
+            <li><strong>P (Principal):</strong> Initial loan amount borrowed.</li>
+            <li><strong>r (Monthly Interest Rate):</strong> Annual interest rate divided by <code>12 × 100</code> (e.g.,
+              8.5% p.a. = <code>0.007083</code>/mo).</li>
+            <li><strong>n (Tenure in Months):</strong> Loan tenure in years multiplied by <code>12</code>.</li>
+          </ul>
+        </article>
+
+        <article class="knowledge-card">
+          <h3><i class="fa-solid fa-scale-balanced"></i> Reduce Tenure vs. Reduce EMI</h3>
+          <p>When you make a part-prepayment, lenders typically offer two re-amortization choices:</p>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Strategy</th>
+                <th>Monthly Cash Flow</th>
+                <th>Total Interest Saved</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Reduce Tenure</strong> (Keep EMI same)</td>
+                <td>Unchanged</td>
+                <td class="positive">Maximum Savings</td>
+                <td>Becoming debt-free years earlier</td>
+              </tr>
+              <tr>
+                <td><strong>Reduce EMI</strong> (Keep tenure same)</td>
+                <td>Lower future EMIs</td>
+                <td>Moderate Savings</td>
+                <td>Freeing up monthly budget</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+      </div>
+
+      <div class="faq-list">
+        <h3><i class="fa-regular fa-circle-question"></i> Frequently Asked Questions</h3>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>Why is the interest portion of my EMI so high in the early years?</summary>
+            <p>Because interest is charged on your outstanding principal balance every month
+              (<code>Opening Balance × Monthly Rate</code>). In the first few years of a 15–20 year loan, the balance is
+              near its peak, so a large share of your EMI goes toward interest. As principal reduces, the interest share
+              drops and principal repayment accelerates.</p>
+          </details>
+
+          <details class="faq-item" open>
+            <summary>How much can a 5% annual Step-Up EMI save on a 20-year home loan?</summary>
+            <p>Increasing your monthly EMI by just <strong>5% each year</strong> in line with salary growth on an 8.5%,
+              20-year home loan typically closes the loan in <strong>~12.5 years instead of 20</strong>, cutting total
+              interest outflow by roughly <strong>38% to 42%</strong>.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Does paying one extra EMI every year make a big difference?</summary>
+            <p>Yes. Paying just one extra EMI as an annual bonus every 12th month on a 20-year loan at 8.5% shaves off
+              more than <strong>3.5 years (42+ months)</strong> from your repayment schedule and saves nearly 20% of
+              total interest.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Can I combine recurring prepayments with one-off lump sums?</summary>
+            <p>Yes. Turn on the <strong>Recurring Prepayment Planner</strong> in the sidebar to set automatic monthly or
+              annual extra payments, and then click into any specific month in the <strong>Repayment schedule</strong>
+              table to override that month with a custom lump-sum prepayment.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo"><img src="logo.svg" alt="Loan Calculator" class="footer-logo-img" width="22"
+            height="22"> Loan Calculator</span>
+        <span class="footer-sep">•</span>
+        <span class="footer-tagline">EMI, Prepayment &amp; Amortization Planner</span>
+      </div>
+      <div class="footer-credit">
+        <span class="credit-pill">
+          <i class="fa-solid fa-code"></i> Crafted with <i class="fa-solid fa-heart heart" aria-hidden="true"></i> by
+          <a href="https://piyush-chandak.github.io" class="developer">Piyush</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

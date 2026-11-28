@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 120" width="500" height="600" fill="none">
+  <defs>
+    <linearGradient id="screen" x1="12" y1="12" x2="88" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed Calculator Body (No outer blue gradient border) -->
+  <rect x="2" y="2" width="96" height="116" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+
+  <!-- Calculator Display Screen -->
+  <rect x="13" y="13" width="74" height="30" rx="9" fill="url(#screen)"/>
+
+  <!-- Upward Financial Trend Arrow on Screen Left -->
+  <path d="M21 34 L30 25 L37 30 L48 19" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M41 19 H48 V26" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bold % Rate Symbol on Screen Right -->
+  <circle cx="66" cy="22.5" r="3" fill="#fbbf24"/>
+  <path d="M64.5 34.5 L78.5 20.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="77" cy="33" r="3" fill="#fbbf24"/>
+
+  <!-- Calculator Keypad (3x3 geometric grid) -->
+  <!-- Row 1 -->
+  <rect x="13" y="53" width="21" height="15" rx="4.5" fill="#e2e8f0"/>
+  <rect x="39.5" y="53" width="21" height="15" rx="4.5" fill="#e2e8f0"/>
+  <rect x="66" y="53" width="21" height="15" rx="4.5" fill="#f59e0b"/>
+
+  <!-- Row 2 -->
+  <rect x="13" y="74" width="21" height="15" rx="4.5" fill="#e2e8f0"/>
+  <rect x="39.5" y="74" width="21" height="15" rx="4.5" fill="#e2e8f0"/>
+
+  <!-- Row 3 -->
+  <rect x="13" y="95" width="21" height="15" rx="4.5" fill="#e2e8f0"/>
+  <rect x="39.5" y="95" width="21" height="15" rx="4.5" fill="#2563eb"/>
+
+  <!-- Tall Teal Equals Key -->
+  <rect x="66" y="74" width="21" height="36" rx="4.5" fill="#0f9d85"/>
+  <rect x="71.5" y="88.5" width="10" height="2.8" rx="1.4" fill="#ffffff"/>
+  <rect x="71.5" y="94.5" width="10" height="2.8" rx="1.4" fill="#ffffff"/>
+</svg>
