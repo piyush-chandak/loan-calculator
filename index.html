@@ -191,24 +191,24 @@
           <label for="principal">Loan amount <span class="muted" id="principalHint"></span></label>
           <div class="input-wrap">
             <span class="currency-prefix" data-currency-symbol>₹</span>
-            <input id="principal" type="number" min="1000" step="1000" value="5000000">
+            <input id="principal" type="number" min="1" step="any" value="5000000">
           </div>
-          <input id="principalSlider" class="range-slider no-print" type="range" min="50000" max="30000000" step="50000"
+          <input id="principalSlider" class="range-slider no-print" type="range" min="50000" max="30000000" step="1000"
             value="5000000" aria-label="Loan amount slider">
         </div>
 
         <div class="field-row-equal">
           <div class="field">
             <label for="rate">Interest rate <span>% p.a.</span></label>
-            <input id="rate" type="number" min="0" max="60" step=".05" value="8.5">
-            <input id="rateSlider" class="range-slider no-print" type="range" min="1" max="25" step="0.1" value="8.5"
+            <input id="rate" type="number" min="0" max="60" step="any" value="8.5">
+            <input id="rateSlider" class="range-slider no-print" type="range" min="1" max="25" step="0.01" value="8.5"
               aria-label="Annual interest rate slider">
           </div>
 
           <div class="field">
             <label for="years">Tenure <span>Years</span></label>
-            <input id="years" type="number" min=".5" max="40" step=".5" value="10">
-            <input id="yearsSlider" class="range-slider no-print" type="range" min="1" max="30" step="0.5" value="10"
+            <input id="years" type="number" min="0.08" max="40" step="any" value="10">
+            <input id="yearsSlider" class="range-slider no-print" type="range" min="0.5" max="30" step="0.1" value="10"
               aria-label="Loan tenure slider">
           </div>
         </div>
@@ -226,6 +226,58 @@
               <option value="EUR">EUR (€)</option>
               <option value="GBP">GBP (£)</option>
             </select>
+          </div>
+        </div>
+
+        <!-- Optional Pre-EMI & Staged Disbursement Toggle (Max 10 Tranches) -->
+        <div class="planner-box">
+          <label class="planner-toggle" for="enablePreEmi">
+            <span class="planner-title">
+              <i class="fa-solid fa-layer-group"></i>
+              Pre-EMI &amp; Staged Disbursements
+              <span class="mini-tag" id="trancheCountBadge">Max 10</span>
+            </span>
+            <span class="switch no-print">
+              <input type="checkbox" id="enablePreEmi">
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <div class="planner-body" id="preEmiBody" hidden>
+            <div class="field">
+              <label for="preEmiMode">Repayment mode during disbursement</label>
+              <select id="preEmiMode">
+                <option value="preemi" selected>Pre-EMI (Pay interest only until final stage)</option>
+                <option value="full">Full EMI from 1st stage (Pro-rata on disbursed)</option>
+              </select>
+            </div>
+
+            <div class="disburse-summary">
+              <div class="disburse-stat">
+                <span>Allocated: <strong id="allocatedAmount">₹0</strong></span>
+                <span id="remainingAllocation" class="muted">Remaining: ₹0</span>
+              </div>
+              <div class="disburse-progress">
+                <div class="disburse-progress-bar" id="disburseProgressBar" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div class="tranche-head">
+              <span>#</span>
+              <span>Date</span>
+              <span>Amount / %</span>
+              <span class="no-print"></span>
+            </div>
+            <div class="tranche-list" id="trancheList"></div>
+
+            <div class="tranche-actions no-print">
+              <button type="button" class="secondary btn-sm" id="addTrancheBtn">
+                <i class="fa-solid fa-plus"></i> Add stage (<span id="trancheCounter">1/10</span>)
+              </button>
+              <button type="button" class="reset btn-sm" id="autoBalanceTranchesBtn" title="Distribute remaining loan balance to last stage">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Auto-fill balance
+              </button>
+            </div>
           </div>
         </div>
 
@@ -248,7 +300,7 @@
                 <label for="monthlyExtra">Monthly extra</label>
                 <div class="input-wrap">
                   <span class="currency-prefix" data-currency-symbol>₹</span>
-                  <input id="monthlyExtra" type="number" min="0" step="500" value="0" placeholder="5000">
+                  <input id="monthlyExtra" type="number" min="0" step="any" value="0" placeholder="5000">
                 </div>
               </div>
 
@@ -256,7 +308,7 @@
                 <label for="annualBonus">Annual bonus <span>12th mo</span></label>
                 <div class="input-wrap">
                   <span class="currency-prefix" data-currency-symbol>₹</span>
-                  <input id="annualBonus" type="number" min="0" step="5000" value="0" placeholder="100000">
+                  <input id="annualBonus" type="number" min="0" step="any" value="0" placeholder="100000">
                 </div>
               </div>
             </div>
@@ -264,7 +316,7 @@
             <div class="field-row-equal">
               <div class="field">
                 <label for="stepUp">Step-up EMI <span>% / yr</span></label>
-                <input id="stepUp" type="number" min="0" max="50" step="0.5" value="0" placeholder="5">
+                <input id="stepUp" type="number" min="0" max="50" step="any" value="0" placeholder="5">
               </div>
 
               <div class="field">
@@ -274,6 +326,49 @@
                   <option value="emi">Reduce EMI</option>
                 </select>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Bank & EMI Extra Charges Toggle (Fixed Amount or %) -->
+        <div class="planner-box">
+          <label class="planner-toggle" for="enableCharges">
+            <span class="planner-title">
+              <i class="fa-solid fa-building-columns"></i>
+              Bank &amp; EMI Extra Charges
+            </span>
+            <span class="switch no-print">
+              <input type="checkbox" id="enableCharges">
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <div class="planner-body" id="chargesBody" hidden>
+            <div class="field">
+              <label for="emiChargeVal">Monthly charge on EMI <span>Insurance / Service</span></label>
+              <div class="combo-input">
+                <input id="emiChargeVal" type="number" min="0" step="any" value="0" placeholder="0">
+                <select id="emiChargeType" aria-label="Monthly EMI charge type">
+                  <option value="amt" data-currency-option selected>₹ / mo</option>
+                  <option value="pct">% of EMI</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="upfrontFeeVal">One-time processing / login fee</label>
+              <div class="combo-input">
+                <input id="upfrontFeeVal" type="number" min="0" step="any" value="0" placeholder="0">
+                <select id="upfrontFeeType" aria-label="Upfront processing fee type">
+                  <option value="pct" selected>% of Loan</option>
+                  <option value="amt" data-currency-option>₹ Fixed</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="prepayFeePct">Prepayment penalty charge <span>% of prepaid</span></label>
+              <input id="prepayFeePct" type="number" min="0" max="10" step="any" value="0" placeholder="0">
             </div>
           </div>
         </div>
@@ -321,7 +416,12 @@
           <div class="metric">
             <div class="label">Total prepayments</div>
             <div class="value" id="prepaidTotal">—</div>
-            <div class="sub">Extra principal paid</div>
+            <div class="sub" id="prepaidSub">Extra principal paid</div>
+          </div>
+          <div class="metric">
+            <div class="label">Pre-EMI &amp; bank charges</div>
+            <div class="value" id="extraCostsTotal">—</div>
+            <div class="sub" id="extraCostsSub">Pre-EMI int + bank fees</div>
           </div>
           <div class="metric">
             <div class="label">Interest saved</div>
@@ -349,8 +449,9 @@
             </div>
             <div class="legend">
               <span><i class="dot dot-principal"></i>Principal</span>
-              <span><i class="dot dot-interest"></i>Effective Interest</span>
-              <span><i class="dot dot-saved"></i>Interest Saved</span>
+              <span><i class="dot dot-interest"></i>Interest</span>
+              <span><i class="dot dot-charges"></i>Charges</span>
+              <span><i class="dot dot-saved"></i>Saved</span>
             </div>
           </div>
           <div class="chart-card">

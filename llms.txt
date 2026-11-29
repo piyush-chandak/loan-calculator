@@ -18,7 +18,14 @@ Loan Calculator helps borrowers calculate monthly Equated Monthly Instalments (E
   - Search/filter by instalment number, month, or year.
   - Export complete schedule to CSV or print a formatted A4 PDF report.
 - **Shareable URL Parameters**:
-  - Scenarios can be bookmarked or shared via URL query parameters: `?p=<principal>&r=<annual_rate>&y=<years>&s=<start_date>&c=<currency>&ep=<enable_planner>&me=<monthly_extra>&ab=<annual_bonus>&su=<step_up_pct>&st=<strategy>`.
+  - Scenarios are compactly serialized as URL-safe Base64 JSON in `?q=<base64url>` (with a strict 1,800-byte safety limit) alongside legacy query parameter backwards compatibility (`?p=<principal>&r=<annual_rate>&y=<years>...`).
+- **Pre-EMI & Staged Disbursements (Up to 10 Tranches)**:
+  - Supports multi-stage construction or phased loan disbursements (max 10 stages) with date, amount, and live allocation percentage bar.
+  - Supports both **Pre-EMI mode** (interest-only payments on disbursed balance until the final tranche) and **Full EMI from 1st stage** (pro-rata EMI recalculated on each disbursement).
+- **Bank & EMI Extra Charges**:
+  - Monthly recurring charge on EMI (fixed amount per month or `% of EMI`).
+  - One-time upfront processing / login fee (`% of Loan` or fixed amount).
+  - Prepayment penalty charge (`% of prepaid principal`).
 
 ## Mathematical Formula Used
 - **Monthly Interest Rate (`r`)**: `Annual Rate / (12 * 100)`
