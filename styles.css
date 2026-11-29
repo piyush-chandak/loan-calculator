@@ -1224,6 +1224,52 @@ footer {
   color: var(--muted);
 }
 
+.footer-credit {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bmc-script-wrap {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Override official Buy Me a Coffee script button size & font-size to fit footer cleanly */
+.bmc-script-wrap .bmc-btn-container {
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.bmc-script-wrap .bmc-btn {
+  height: 33px !important;
+  min-width: 0 !important;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  font-size: 16px !important;
+  line-height: 31px !important;
+  background-color: var(--blue) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+  transition: transform 0.15s ease, filter 0.15s ease !important;
+}
+
+.bmc-script-wrap .bmc-btn:hover {
+  transform: translateY(-1px) !important;
+  filter: brightness(1.06) !important;
+}
+
+.bmc-script-wrap .bmc-btn svg {
+  height: 18px !important;
+  width: 18px !important;
+  margin-right: 4px !important;
+}
+
+.bmc-script-wrap .bmc-btn-text {
+  font-size: 17px !important;
+  margin-left: 4px !important;
+}
+
 .credit-pill {
   display: inline-flex;
   align-items: center;
